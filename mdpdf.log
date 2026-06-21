@@ -1,0 +1,164 @@
+    INFO: 2026-06-19 09:23:51,109:               log.py:   20: Logging to C:\Users\Ashin Antony\Documents\risk_analyzer\mdpdf.log
+   DEBUG: 2026-06-19 09:23:51,110:               cli.py:  103: reports/Credit_Risk_Report.md
+    INFO: 2026-06-19 09:23:51,110:         converter.py:   14: reports/Credit_Risk_Report.md
+   DEBUG: 2026-06-19 09:23:51,112:      pdf_renderer.py:  470: printSegment: Credit Risk Default Prediction
+   DEBUG: 2026-06-19 09:23:51,115:      pdf_renderer.py:  470: printSegment: End-to-End Analytics 
+   DEBUG: 2026-06-19 09:23:51,116:      pdf_renderer.py:  470: printSegment: &
+   DEBUG: 2026-06-19 09:23:51,117:      pdf_renderer.py:  470: printSegment:  Business Report
+   DEBUG: 2026-06-19 09:23:51,118:      pdf_renderer.py:  470: printSegment: 1. Executive Summary
+   DEBUG: 2026-06-19 09:23:51,152:      pdf_renderer.py:  470: printSegment: This project aims to build a machine learning model capable of predicting the probability of loan default within 12
+   DEBUG: 2026-06-19 09:23:51,170:      pdf_renderer.py:  470: printSegment: months. Dealing with severe class imbalance, the workflow spanned data engineering, exploratory data analysis,
+   DEBUG: 2026-06-19 09:23:51,179:      pdf_renderer.py:  470: printSegment: feature engineering, model selection, probability calibration, and interpretability (via SHAP). Ultimately, a
+   DEBUG: 2026-06-19 09:23:51,182:      pdf_renderer.py:  470: printSegment: calibrated CatBoost classifier was selected as the final model, successfully generating granular default risk scores
+   DEBUG: 2026-06-19 09:23:51,183:      pdf_renderer.py:  470: printSegment: across the customer base.
+   DEBUG: 2026-06-19 09:23:51,183:      pdf_renderer.py:  470: printSegment: 2. Approach 
+   DEBUG: 2026-06-19 09:23:51,184:      pdf_renderer.py:  470: printSegment: &
+   DEBUG: 2026-06-19 09:23:51,184:      pdf_renderer.py:  470: printSegment:  Methodology
+   DEBUG: 2026-06-19 09:23:51,185:      pdf_renderer.py:  470: printSegment: The data consisted of 
+   DEBUG: 2026-06-19 09:23:51,185:      pdf_renderer.py:  470: printSegment: master.parquet
+   DEBUG: 2026-06-19 09:23:51,187:      pdf_renderer.py:  470: printSegment:  (demographics/bureau), 
+   DEBUG: 2026-06-19 09:23:51,188:      pdf_renderer.py:  470: printSegment: loans.parquet
+   DEBUG: 2026-06-19 09:23:51,188:      pdf_renderer.py:  470: printSegment:  (loan specifics), and 
+   DEBUG: 2026-06-19 09:23:51,188:      pdf_renderer.py:  470: printSegment: payment_history.parquet
+   DEBUG: 2026-06-19 09:23:51,189:      pdf_renderer.py:  470: printSegment:  (historical repayment). Key steps in our approach included:
+   DEBUG: 2026-06-19 09:23:51,190:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-06-19 09:23:51,190:      pdf_renderer.py:  470: printSegment: Phase 1-3 (Data Foundation):
+   DEBUG: 2026-06-19 09:23:51,191:      pdf_renderer.py:  470: printSegment:  We merged the datasets on 
+   DEBUG: 2026-06-19 09:23:51,191:      pdf_renderer.py:  470: printSegment: id
+   DEBUG: 2026-06-19 09:23:51,193:      pdf_renderer.py:  470: printSegment: , cleaned missing values, and
+   DEBUG: 2026-06-19 09:23:51,193:      pdf_renderer.py:  470: printSegment: established a holdout test set (
+   DEBUG: 2026-06-19 09:23:51,194:      pdf_renderer.py:  470: printSegment: test.csv
+   DEBUG: 2026-06-19 09:23:51,200:      pdf_renderer.py:  470: printSegment: ). Features were engineered to summarize long-term
+   DEBUG: 2026-06-19 09:23:51,202:      pdf_renderer.py:  470: printSegment: repayment behavior, capturing metrics such as average Days Past Due (DPD) and payment
+   DEBUG: 2026-06-19 09:23:51,204:      pdf_renderer.py:  470: printSegment: consistency.
+   DEBUG: 2026-06-19 09:23:51,205:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-06-19 09:23:51,207:      pdf_renderer.py:  470: printSegment: Phase 4-6 (Modeling 
+   DEBUG: 2026-06-19 09:23:51,209:      pdf_renderer.py:  470: printSegment: &
+   DEBUG: 2026-06-19 09:23:51,210:      pdf_renderer.py:  470: printSegment:  Evaluation):
+   DEBUG: 2026-06-19 09:23:51,238:      pdf_renderer.py:  470: printSegment:  We utilized rigorous cross-validation (Stratified K-Fold) and
+   DEBUG: 2026-06-19 09:23:51,253:      pdf_renderer.py:  470: printSegment: SMOTE for class imbalance. Our baseline Logistic Regression was challenged by advanced tree
+   DEBUG: 2026-06-19 09:23:51,259:      pdf_renderer.py:  470: printSegment: models (CatBoost, LightGBM, XGBoost). To ensure true default probabilities, we calibrated the
+   DEBUG: 2026-06-19 09:23:51,260:      pdf_renderer.py:  470: printSegment: ensemble using Isotonic Regression. Final evaluation emphasized the KS statistic to find the optimal
+   DEBUG: 2026-06-19 09:23:51,261:      pdf_renderer.py:  470: printSegment: decision boundary.
+   DEBUG: 2026-06-19 09:23:51,261:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-06-19 09:23:51,262:      pdf_renderer.py:  470: printSegment: Phase 7-8 (Interpretation 
+   DEBUG: 2026-06-19 09:23:51,262:      pdf_renderer.py:  470: printSegment: &
+   DEBUG: 2026-06-19 09:23:51,263:      pdf_renderer.py:  470: printSegment:  Scoring):
+   DEBUG: 2026-06-19 09:23:51,268:      pdf_renderer.py:  470: printSegment:  SHAP was used to interpret the non-linear logic of the final
+   DEBUG: 2026-06-19 09:23:51,269:      pdf_renderer.py:  470: printSegment: model. Finally, the holdout test set was scored and saved to 
+   DEBUG: 2026-06-19 09:23:51,269:      pdf_renderer.py:  470: printSegment: submission.csv
+   DEBUG: 2026-06-19 09:23:51,270:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-06-19 09:23:51,271:      pdf_renderer.py:  470: printSegment: 3. Exploratory Data Analysis (EDA)
+   DEBUG: 2026-06-19 09:23:51,271:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-06-19 09:23:51,272:      pdf_renderer.py:  470: printSegment: Severe Class Imbalance:
+   DEBUG: 2026-06-19 09:23:51,272:      pdf_renderer.py:  470: printSegment:  The target variable (
+   DEBUG: 2026-06-19 09:23:51,273:      pdf_renderer.py:  470: printSegment: default_12m
+   DEBUG: 2026-06-19 09:23:51,277:      pdf_renderer.py:  470: printSegment: ) exhibited a 2.5% default rate.
+   DEBUG: 2026-06-19 09:23:51,279:      pdf_renderer.py:  470: printSegment: Conventional metrics like accuracy are misleading in this context, leading us to prioritize PR-AUC
+   DEBUG: 2026-06-19 09:23:51,279:      pdf_renderer.py:  470: printSegment: and KS statistics.
+   DEBUG: 2026-06-19 09:23:51,280:      pdf_renderer.py:  470: printSegment: l
+   DEBUG: 2026-06-19 09:23:51,280:      pdf_renderer.py:  470: printSegment: Data Drift:
+   DEBUG: 2026-06-19 09:23:51,287:      pdf_renderer.py:  470: printSegment:  We observed statistically significant data drift between the training and holdout datasets
+   DEBUG: 2026-06-19 09:23:51,289:      pdf_renderer.py:  470: printSegment: across 8 temporal and volume-related features (e.g., 
+   DEBUG: 2026-06-19 09:23:51,290:      pdf_renderer.py:  470: printSegment: num_loans
+   DEBUG: 2026-06-19 09:23:51,292:      pdf_renderer.py:  470: printSegment: , 
+   DEBUG: 2026-06-19 09:23:51,293:      pdf_renderer.py:  470: printSegment: total_debt
+   DEBUG: 2026-06-19 09:23:51,298:      pdf_renderer.py:  470: printSegment: ). This reinforced
+   DEBUG: 2026-06-19 09:23:51,300:      pdf_renderer.py:  470: printSegment: the need for robust tree-based models capable of handling distribution shifts without catastrophic
+   DEBUG: 2026-06-19 09:23:51,301:      pdf_renderer.py:  470: printSegment: degradation.
+   DEBUG: 2026-06-19 09:23:51,302:      pdf_renderer.py:  470: printSegment: 4. Modeling Results
+   DEBUG: 2026-06-19 09:23:51,305:      pdf_renderer.py:  470: printSegment: All models were subjected to rigorous cross-validation. The PRD mandated selecting the model with the highest
+   DEBUG: 2026-06-19 09:23:51,306:      pdf_renderer.py:  470: printSegment: AUC-ROC, provided its PR-AUC was within 2% of the best.
+   DEBUG: 2026-06-19 09:23:51,307:      pdf_renderer.py:  470: printSegment: | Model | AUC-ROC | PR-AUC |
+   DEBUG: 2026-06-19 09:23:51,307:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-06-19 09:23:51,308:      pdf_renderer.py:  470: printSegment: |-------|---------|--------|
+   DEBUG: 2026-06-19 09:23:51,308:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-06-19 09:23:51,309:      pdf_renderer.py:  470: printSegment: | 
+   DEBUG: 2026-06-19 09:23:51,309:      pdf_renderer.py:  470: printSegment: CatBoost (Selected)
+   DEBUG: 2026-06-19 09:23:51,310:      pdf_renderer.py:  470: printSegment:  | 
+   DEBUG: 2026-06-19 09:23:51,310:      pdf_renderer.py:  470: printSegment: 0.9977
+   DEBUG: 2026-06-19 09:23:51,311:      pdf_renderer.py:  470: printSegment:  | 
+   DEBUG: 2026-06-19 09:23:51,311:      pdf_renderer.py:  470: printSegment: 0.9658
+   DEBUG: 2026-06-19 09:23:51,312:      pdf_renderer.py:  470: printSegment:  |
+   DEBUG: 2026-06-19 09:23:51,312:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-06-19 09:23:51,313:      pdf_renderer.py:  470: printSegment: | LightGBM |
+   DEBUG: 2026-06-19 09:23:51,314:      pdf_renderer.py:  470: printSegment: 0.9972 | 0.9588 |
+   DEBUG: 2026-06-19 09:23:51,315:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-06-19 09:23:51,316:      pdf_renderer.py:  470: printSegment: | XGBoost | 0.9971 | 0.9562 |
+   DEBUG: 2026-06-19 09:23:51,316:      pdf_renderer.py:  470: printSegment:  
+   DEBUG: 2026-06-19 09:23:51,317:      pdf_renderer.py:  470: printSegment: | Logistic Regression | 0.9995 | 0.9905 |
+   DEBUG: 2026-06-19 09:23:51,321:      pdf_renderer.py:  470: printSegment: Note: While Logistic Regression performed exceptionally well due to the strong linear separability of historical
+   DEBUG: 2026-06-19 09:23:51,323:      pdf_renderer.py:  470: printSegment: defaults, CatBoost was selected as the primary modeling mechanism (
+   DEBUG: 2026-06-19 09:23:51,324:      pdf_renderer.py:  470: printSegment: final_model.joblib
+   DEBUG: 2026-06-19 09:23:51,327:      pdf_renderer.py:  470: printSegment: ) as tree-based
+   DEBUG: 2026-06-19 09:23:51,328:      pdf_renderer.py:  470: printSegment: models offer superior non-linear SHAP explainability and robust handling of unseen drift in out-of-sample data.
+   DEBUG: 2026-06-19 09:23:51,328:      pdf_renderer.py:  470: printSegment: Calibration:
+   DEBUG: 2026-06-19 09:23:51,329:      pdf_renderer.py:  470: printSegment:  Isotonic regression brought the model
+   DEBUG: 2026-06-19 09:23:51,330:      pdf_renderer.py:  470: printSegment: '
+   DEBUG: 2026-06-19 09:23:51,330:      pdf_renderer.py:  470: printSegment: s Brier Score down to 
+   DEBUG: 2026-06-19 09:23:51,331:      pdf_renderer.py:  470: printSegment: 0.0039
+   DEBUG: 2026-06-19 09:23:51,335:      pdf_renderer.py:  470: printSegment: , ensuring probabilities
+   DEBUG: 2026-06-19 09:23:51,336:      pdf_renderer.py:  470: printSegment: accurately reflect true risk. The optimal threshold maximizing the KS statistic was found at 
+   DEBUG: 2026-06-19 09:23:51,336:      pdf_renderer.py:  470: printSegment: 0.5394
+   DEBUG: 2026-06-19 09:23:51,336:      pdf_renderer.py:  470: printSegment: .
+   DEBUG: 2026-06-19 09:23:51,337:      pdf_renderer.py:  470: printSegment: 5. Key Drivers of Default Risk (Interpretability)
+   DEBUG: 2026-06-19 09:23:51,366:      pdf_renderer.py:  470: printSegment: Analysis of both exploratory data analysis (EDA) and SHAP-based model interpretation indicates that historical
+   DEBUG: 2026-06-19 09:23:51,386:      pdf_renderer.py:  470: printSegment: repayment behavior is the strongest predictor of future default. Prior defaults, delinquency severity, and bureau
+   DEBUG: 2026-06-19 09:23:51,392:      pdf_renderer.py:  470: printSegment: credit scores consistently emerged as the most influential risk factors. While income, debt burden, and credit
+   DEBUG: 2026-06-19 09:23:51,393:      pdf_renderer.py:  470: printSegment: utilization contributed to predictive performance, they were generally less influential than demonstrated repayment
+   DEBUG: 2026-06-19 09:23:51,394:      pdf_renderer.py:  470: printSegment: behavior.
+   DEBUG: 2026-06-19 09:23:51,394:      pdf_renderer.py:  470: printSegment: Top SHAP drivers (in order of importance):
+   DEBUG: 2026-06-19 09:23:51,395:      pdf_renderer.py:  470: printSegment:  1 
+   DEBUG: 2026-06-19 09:23:51,395:      pdf_renderer.py:  470: printSegment: total_prior_defaults
+   DEBUG: 2026-06-19 09:23:51,395:      pdf_renderer.py:  470: printSegment:  2 
+   DEBUG: 2026-06-19 09:23:51,396:      pdf_renderer.py:  470: printSegment: bureau_score
+   DEBUG: 2026-06-19 09:23:51,396:      pdf_renderer.py:  470: printSegment:  3 
+   DEBUG: 2026-06-19 09:23:51,397:      pdf_renderer.py:  470: printSegment: delinquent_accounts
+   DEBUG: 2026-06-19 09:23:51,397:      pdf_renderer.py:  470: printSegment:  4 
+   DEBUG: 2026-06-19 09:23:51,398:      pdf_renderer.py:  470: printSegment: late_payments
+   DEBUG: 2026-06-19 09:23:51,398:      pdf_renderer.py:  470: printSegment:  5 
+   DEBUG: 2026-06-19 09:23:51,399:      pdf_renderer.py:  470: printSegment: historical_default_frequency
+   DEBUG: 2026-06-19 09:23:51,400:      pdf_renderer.py:  470: printSegment: 6. Business Recommendations
+   DEBUG: 2026-06-19 09:23:51,400:      pdf_renderer.py:  470: printSegment: High-Risk Customer Segments
+   DEBUG: 2026-06-19 09:23:51,401:      pdf_renderer.py:  470: printSegment: 1. Serial Defaulters
+   DEBUG: 2026-06-19 09:23:51,408:      pdf_renderer.py:  470: printSegment: Applicants with multiple historical defaults represent the highest-risk segment in the portfolio. These customers
+   DEBUG: 2026-06-19 09:23:51,410:      pdf_renderer.py:  470: printSegment: exhibit extremely elevated predicted default probabilities and should be considered for automatic decline or
+   DEBUG: 2026-06-19 09:23:51,410:      pdf_renderer.py:  470: printSegment: exceptional approval review.
+   DEBUG: 2026-06-19 09:23:51,411:      pdf_renderer.py:  470: printSegment: 2. Recent Delinquents
+   DEBUG: 2026-06-19 09:23:51,420:      pdf_renderer.py:  470: printSegment: Applicants with high average Days Past Due (DPD) or evidence of severe recent delinquencies show substantially
+   DEBUG: 2026-06-19 09:23:51,421:      pdf_renderer.py:  470: printSegment: higher default risk. Persistent late-payment behavior appears to be a strong leading indicator of future repayment
+   DEBUG: 2026-06-19 09:23:51,422:      pdf_renderer.py:  470: printSegment: issues.
+   DEBUG: 2026-06-19 09:23:51,422:      pdf_renderer.py:  470: printSegment: 3. Credit-Stressed Borrowers
+   DEBUG: 2026-06-19 09:23:51,426:      pdf_renderer.py:  470: printSegment: Applicants combining high credit utilization with low bureau scores form a distinct high-risk segment. These
+   DEBUG: 2026-06-19 09:23:51,427:      pdf_renderer.py:  470: printSegment: borrowers may have limited remaining borrowing capacity and elevated financial stress.
+   DEBUG: 2026-06-19 09:23:51,428:      pdf_renderer.py:  470: printSegment: Recommended Underwriting Actions
+   DEBUG: 2026-06-19 09:23:51,428:      pdf_renderer.py:  470: printSegment: Automatic Decline / Escalated Review
+   DEBUG: 2026-06-19 09:23:51,433:      pdf_renderer.py:  470: printSegment: Applications with a predicted default probability > 54% or exhibiting multiple prior defaults should be automatically
+   DEBUG: 2026-06-19 09:23:51,433:      pdf_renderer.py:  470: printSegment: declined or routed for senior credit approval.
+   DEBUG: 2026-06-19 09:23:51,434:      pdf_renderer.py:  470: printSegment: Enhanced Verification
+   DEBUG: 2026-06-19 09:23:51,442:      pdf_renderer.py:  470: printSegment: Applications with moderately high predicted default probabilities (approximately 31%–54%) should undergo manual
+   DEBUG: 2026-06-19 09:23:51,452:      pdf_renderer.py:  470: printSegment: underwriting review. Additional documentation, including proof of income stability and evidence of recent payment
+   DEBUG: 2026-06-19 09:23:51,453:      pdf_renderer.py:  470: printSegment: consistency, should be required.
+   DEBUG: 2026-06-19 09:23:51,454:      pdf_renderer.py:  470: printSegment: Risk-Based Pricing
+   DEBUG: 2026-06-19 09:23:51,463:      pdf_renderer.py:  470: printSegment: Applicants with lower predicted default probabilities who exhibit elevated credit utilization should remain eligible
+   DEBUG: 2026-06-19 09:23:51,467:      pdf_renderer.py:  470: printSegment: for approval but may receive adjusted loan terms, lower exposure limits, or risk-adjusted pricing to compensate for
+   DEBUG: 2026-06-19 09:23:51,467:      pdf_renderer.py:  470: printSegment: the increased probability of default.
+   DEBUG: 2026-06-19 09:23:51,468:      pdf_renderer.py:  470: printSegment: Portfolio Monitoring
+   DEBUG: 2026-06-19 09:23:51,472:      pdf_renderer.py:  470: printSegment: Approved applicants with marginal probabilities should be subject to enhanced post-disbursement monitoring, with
+   DEBUG: 2026-06-19 09:23:51,472:      pdf_renderer.py:  470: printSegment: early-warning triggers based on delinquency behavior and credit utilization changes.
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 0, [1, 'Credit Risk Default Prediction', 1, 68.0]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 1, [2, '1. Executive Summary', 1, 136.0]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 2, [2, '2. Approach ', 1, 247.60000000000002]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 3, [2, '3. Exploratory Data Analysis (EDA)', 1, 467.20000000000005]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 4, [2, '4. Modeling Results', 1, 608.8]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 5, [2, '5. Key Drivers of Default Risk (Interpretability)', 2, 140.8]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 6, [2, '6. Business Recommendations', 2, 342.40000000000003]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 7, [3, 'High-Risk Customer Segments', 2, 375.6]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 8, [4, '1. Serial Defaulters', 2, 404.0]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 9, [4, '2. Recent Delinquents', 2, 470.0]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 10, [4, '3. Credit-Stressed Borrowers', 2, 536.0]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 11, [3, 'Recommended Underwriting Actions', 2, 590.4]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 12, [4, 'Automatic Decline / Escalated Review', 2, 618.8]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 13, [4, 'Enhanced Verification', 2, 672.8]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 14, [4, 'Risk-Based Pricing', 3, 98.0]
+   DEBUG: 2026-06-19 09:23:51,473:      pdf_renderer.py:   53: 15, [4, 'Portfolio Monitoring', 3, 164.0]

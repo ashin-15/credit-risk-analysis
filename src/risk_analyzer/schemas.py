@@ -1,0 +1,135 @@
+"""Expected schemas and categorical domains per data source."""
+
+from typing import Any
+
+TABLE_SCHEMAS: dict[str, dict[str, Any]] = {
+    "application": {
+        "columns": [
+            "id",
+            "age",
+            "gender",
+            "education",
+            "employment_type",
+            "annual_income",
+            "loan_amount",
+            "loan_term",
+            "purpose",
+            "home_ownership",
+            "dependents",
+        ],
+        "dtypes": {
+            "id": "int64",
+            "age": "int64",
+            "gender": "object",
+            "education": "object",
+            "employment_type": "object",
+            "annual_income": "float64",
+            "loan_amount": "float64",
+            "loan_term": "int64",
+            "purpose": "object",
+            "home_ownership": "object",
+            "dependents": "int64",
+        },
+        "categoricals": {
+            "gender": {"M", "F"},
+            "education": {"High School", "Bachelors", "Masters", "PhD"},
+            "employment_type": {"Salaried", "Self-Employed", "Unemployed", "Retired"},
+            "purpose": {
+                "Auto",
+                "Debt Consolidation",
+                "Education",
+                "Home",
+                "Home Improvement",
+                "Medical",
+                "Personal",
+            },
+            "home_ownership": {"Own", "Rent", "Mortgage"},
+        },
+        "positive_columns": ["annual_income", "loan_amount"],
+        "min_value_columns": {"age": 18},
+    },
+    "bureau": {
+        "columns": [
+            "id",
+            "bureau_score",
+            "num_of_accounts",
+            "num_of_open_accounts",
+            "total_debt",
+            "delinquent_accounts",
+        ],
+        "dtypes": {
+            "id": "int64",
+            "bureau_score": "int64",
+            "num_of_accounts": "int64",
+            "num_of_open_accounts": "int64",
+            "total_debt": "float64",
+            "delinquent_accounts": "int64",
+        },
+        "positive_columns": ["total_debt"],
+    },
+    "previous_loans": {
+        "columns": [
+            "id",
+            "num_loans",
+            "num_defaults",
+            "total_loan_amount",
+            "total_repaid_amount",
+            "avg_dpd",
+        ],
+        "dtypes": {
+            "id": "int64",
+            "num_loans": "int64",
+            "num_defaults": "int64",
+            "total_loan_amount": "float64",
+            "total_repaid_amount": "float64",
+            "avg_dpd": "int64",
+        },
+        "positive_columns": ["total_loan_amount", "total_repaid_amount"],
+    },
+    "credit_card": {
+        "columns": [
+            "id",
+            "num_cards",
+            "credit_limit",
+            "utilization_ratio",
+            "max_utilization_ratio",
+            "late_payments",
+        ],
+        "dtypes": {
+            "id": "int64",
+            "num_cards": "int64",
+            "credit_limit": "float64",
+            "utilization_ratio": "float64",
+            "max_utilization_ratio": "float64",
+            "late_payments": "int64",
+        },
+        "positive_columns": ["credit_limit"],
+        "range_columns": {
+            "utilization_ratio": (0.0, 1.0),
+            "max_utilization_ratio": (0.0, 1.0),
+        },
+    },
+    "payments": {
+        "columns": ["id", "months_on_book", "status", "dpd", "payment_amount"],
+        "dtypes": {
+            "id": "int64",
+            "months_on_book": "int64",
+            "status": "object",
+            "dpd": "int64",
+            "payment_amount": "float64",
+        },
+        "categoricals": {
+            "status": {"On Time", "Late", "Delinquent"},
+        },
+        "positive_columns": ["payment_amount"],
+    },
+    "train_labels": {
+        "columns": ["id", "default_12m"],
+        "dtypes": {"id": "int64", "default_12m": "int64"},
+        "categoricals": {"default_12m": {0, 1}},
+    },
+    "test": {
+        "columns": ["id"],
+        "dtypes": {"id": "int64"},
+    },
+}
