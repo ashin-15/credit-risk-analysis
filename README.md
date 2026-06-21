@@ -36,7 +36,7 @@ This project uses `uv` and `hatchling` for dependency management. To set it up:
 
 ```bash
 # Clone the repository
-git clone <repository_url>
+git clone https://github.com/ashin-15/credit-risk-analysis
 cd risk_analyzer
 
 # Install the project and dependencies (assuming a virtual environment is activated)
